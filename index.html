@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year 6 Revision Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        .view-section {
+            display: none;
+        }
+        .view-section.active {
+            display: block;
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 250px;
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .flip-card-front {
+            background-color: #ffffff;
+            border: 2px solid #e2e8f0;
+        }
+        .flip-card-back {
+            color: #ffffff;
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🎓</span>
+                <div>
+                    <h1 class="font-black text-xl tracking-tight">Year 6 Revision Hub</h1>
+                    <p class="text-[11px] text-slate-400 font-mono tracking-wider uppercase">Official Exam Preparation Vault</p>
+                </div>
+            </div>
+            
+            <div class="bg-slate-800 p-1.5 rounded-xl border border-slate-700 flex gap-1">
+                <button id="switch-msnd" onclick="toggleText('msnd')" class="px-4 py-2 rounded-lg font-bold text-xs transition-all duration-200 flex items-center gap-1.5 bg-blue-600 text-white shadow-md">
+                    🧚 A Midsummer Night's Dream
+                </button>
+                <button id="switch-peaceful" onclick="toggleText('peaceful')" class="px-4 py-2 rounded-lg font-bold text-xs transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-white">
+                    🪖 Private Peaceful
+                </button>
+            </div>
+        </div>
+
+        <nav class="bg-slate-800 border-t border-slate-700 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 flex space-x-2 py-2 text-xs font-bold min-w-max">
+                <button data-tab="hub" class="nav-btn px-4 py-2 rounded-lg bg-slate-900 text-white transition-colors">📚 Overview Hub</button>
+                <button data-tab="personae" class="nav-btn px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">🎭 Dramatis Personae</button>
+                <button data-tab="quotes" class="nav-btn px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">💬 Key Quotations</button>
+                <button data-tab="vocab" class="nav-btn px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">🧠 Vocabulary Cards</button>
+                <button data-tab="coach" class="nav-btn px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">✍️ Analytical Coach</button>
+                <button data-tab="quiz" class="nav-btn px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">⏱ Revision Quiz</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+        
+        <section id="mod-hub" class="view-section active space-y-6">
+            <div id="hub-banner" class="rounded-2xl p-6 md:p-8 text-white shadow-lg transition-all">
+                </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">Plot Summary</h3>
+                    <p id="hub-setting" class="text-slate-700 text-sm leading-relaxed"></p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">Historical Context & Background</h3>
+                    <p id="hub-conflict" class="text-slate-700 text-sm leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mod-personae" class="view-section space-y-4">
+            <div class="border-b border-slate-200 pb-2">
+                <h2 class="text-xl font-black text-slate-900">🎭 Characters - Who's Who?</h2>
+                <p class="text-slate-500 text-xs">Top Tip! Construct WHAT statements with a precise intention verb and an embedded clause.</p>
+            </div>
+            <div id="personae-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                </div>
+        </section>
+
+        <section id="mod-quotes" class="view-section space-y-4">
+            <div class="border-b border-slate-200 pb-2">
+                <h2 class="text-xl font-black text-slate-900">💬 Key Study Quotations & Evidence Vault</h2>
+                <p class="text-slate-500 text-xs">Click text panels below to flip open verified analytical study notes, scenes, and context breakdowns.</p>
+            </div>
+            <div id="quotes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                </div>
+        </section>
+
+        <section id="mod-vocab" class="view-section space-y-4">
+            <div class="border-b border-slate-200 pb-2">
+                <h2 class="text-xl font-black text-slate-900">🧠 Key Vocabulary (Academic & Technical)</h2>
+                <p class="text-slate-500 text-xs">Elevate your analytical writing scores. Flip cards to inspect definitions and practice application.</p>
+            </div>
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                </div>
+        </section>
+
+        <section id="mod-coach" class="view-section space-y-6">
+            <div class="border-b border-slate-200 pb-2">
+                <h2 class="text-xl font-black text-slate-900">✍️ Model Paragraph: WHAT - HOW - WHY Analysis</h2>
+                <p class="text-slate-500 text-xs">Examine high-scoring structural breakdown examples taken straight from your study guide modules.</p>
+            </div>
+            <div id="coach-container" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                </div>
+        </section>
+
+        <section id="mod-quiz" class="view-section">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 max-w-3xl mx-auto">
+                <div class="border-b border-slate-200 pb-3 mb-6">
+                    <h2 class="text-xl font-black text-slate-900">⏱ Active Revision Challenge Quiz</h2>
+                    <p class="text-slate-500 text-xs">Quickfire active recall testing engine tailored exactly to your school curriculum targets.</p>
+                </div>
+
+                <div id="quiz-intro" class="text-center py-6 space-y-4">
+                    <div class="text-3xl">🔥</div>
+                    <h3 class="font-bold text-slate-800 text-sm">Initialize your knowledge challenge verification engine?</h3>
+                    <button onclick="startQuiz()" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all shadow shadow-slate-300">
+                        Begin Evaluation
+                    </button>
+                </div>
+
+                <div id="quiz-active" class="hidden space-y-4">
+                    <div class="flex justify-between items-center text-xs text-slate-400 font-mono">
+                        <span id="quiz-progress">Question 1 of 5</span>
+                        <span id="quiz-score-live">Score: 0</span>
+                    </div>
+                    <div id="quiz-question" class="text-base font-serif font-bold text-slate-900"></div>
+                    <div id="quiz-options" class="grid grid-cols-1 gap-2 pt-2"></div>
+                    <div id="quiz-feedback" class="hidden p-4 rounded-xl text-xs leading-relaxed font-medium border"></div>
+                    <div class="flex justify-end pt-2">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-5 py-2 bg-slate-950 text-white rounded-lg text-xs font-bold hover:bg-slate-800">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="hidden text-center py-6 space-y-4">
+                    <h3 class="text-lg font-black text-slate-900">Evaluation Completed!</h3>
+                    <p class="text-slate-500 text-xs">Your finalized retention score check calculated:</p>
+                    <div id="quiz-final-score" class="text-4xl font-mono font-black text-slate-900">0 / 0</div>
+                    <button onclick="resetQuiz()" class="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-200">
+                        Restart Engine
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-6 text-center text-[11px] font-mono border-t border-slate-800 mt-12">
+        <p>Year 6 Autumn & Summer Term Revision Hub • Standalone High Performance Vault</p>
+    </footer>
+
+    <script>
+        const contentData = {
+            msnd: {
+                themeColor: "from-blue-900 via-indigo-950 to-purple-900",
+                accentBorder: "border-purple-700",
+                hub: {
+                    title: "🧚 A Midsummer Night's Dream",
+                    subtitle: "Drama Revision Subject — Knowledge Organiser",
+                    setting: "The story begins in a patriarchal Athenian society ruled by Duke Theseus who asserts that Hermia is forbidden to marry the man she loves and is instead ordered to wed Demetrius. Her refusal is an act of disobedience that sparks the central conflict in the play. Hermia flees into the forest with her true love, Lysander, followed by Demetrius and Helena, leading to a series of absurd and magical mix-ups caused by the mischievous fairy Puck and the interference of the fairy king and queen, Oberon and Titania. The mechanicals, a group of amateur actors, offer comic relief throughout the play as the story mixes the rational with the irrational. Eventually, the magic is undone, the lovers are reunited, and the play concludes with the Duke of Athens and his bride, Hippolyta, overseeing the lovers' marriages.",
+                    conflict: "Elizabethan England: A Midsummer Night's Dream was written around 1595, during the reign of Queen Elizabeth I. This was a time when England was ruled by men, and women had very few rights. Marriages were often arranged by fathers, and daughters were expected to obey without question. The play reflects this patriarchal society and questions whether love should be controlled by parents and rules.\n\nBeliefs about Magic and Fairies: In Shakespeare's time, many people believed in magic, fairies, and the supernatural. Forests were seen as wild and mysterious places, full of strange creatures and danger. Shakespeare uses this idea to create a world where the normal rules don't apply and where magical beings cause chaos for fun.\n\nTheatre in Shakespeare's Time: Plays were a popular form of entertainment, and Shakespeare's were performed at places like The Globe Theatre. Actors were all men or boys, even for the female parts. Theatres were noisy, lively places, and people would stand to watch the plays."
+                },
+                personae: [
+                    { name: "Theseus", role: "Duke of Athens", notes: "Shakespeare establishes Theseus as a powerful ruler who represents the authority and order of the patriarchal world." },
+                    { name: "Hermia", role: "Young Athenian Woman", notes: "Shakespeare presents Hermia as a bold character who defies her father and the law, determined to marry for love rather than duty." },
+                    { name: "Lysander", role: "Hermia's True Love", notes: "Shakespeare portrays Lysander as a romantic and hopeful character who is willing to risk everything to be with her." },
+                    { name: "Demetrius", role: "The Chosen Suitor", notes: "Shakespeare constructs Demetrius, who is chosen by Hermia's father, as a jealous and entitled suitor who must learn humility before finding true love." },
+                    { name: "Helena", role: "Hermia's Childhood Friend", notes: "Shakespeare introduces Helena as a character who is hopelessly in love with Demetrius, as a character who suffers from insecurity and obsession." },
+                    { name: "Egeus", role: "Hermia's Strict Father", notes: "Shakespeare uses Egeus to highlight the oppressive expectations placed on women in a patriarchal society." },
+                    { name: "Oberon", role: "King of the Fairies", notes: "Shakespeare presents Oberon as a proud and mischievous ruler who uses magic to assert control and resolve conflict." },
+                    { name: "Titania", role: "Queen of the Fairies", notes: "Shakespeare constructs Titania as a strong and independent character who challenges Oberon's authority." },
+                    { name: "Puck (Robin Goodfellow)", role: "Oberon's Cheeky Servant", notes: "Shakespeare portrays Puck as a playful trickster who causes chaos and confusion for his own amusement." }
+                ],
+                quotes: [
+                    { quote: "Full of vexation come I, with complaint", speaker: "Egeus (Act 1, Scene 1)", theme: "Hermia's Disobedience", analysis: "Egeus shares his bitter anger openly with the court because his daughter refuses to submit to his choice of husband." },
+                    { quote: "Turn'd her obedience, which is due to me, / To stubborn harshness", speaker: "Egeus (Act 1, Scene 1)", theme: "Hermia's Disobedience", analysis: "Shows Egeus's belief that a child's complete obedience belongs strictly to the father as a legal property possession right." },
+                    { quote: "I beg the ancient privilege of Athens, / As she is mine, I may dispose of her", speaker: "Egeus (Act 1, Scene 1)", theme: "Hermia's Disobedience", analysis: "Highlights the severe patriarchal laws of Athens, reducing a daughter to property that can be legally discarded or sent to death." },
+                    { quote: "Well, go thy way. Thou shalt not from this grove / Till I torment thee for this injury.", speaker: "Oberon (Act 2, Scene 2)", theme: "Oberon and Titania's Argument", analysis: "Exposes Oberon's pride and vengeful nature when his authority is challenged, using his supernatural environment as a battleground." },
+                    { quote: "Will make or man or woman madly dote / Upon the next live creature that it sees", speaker: "Oberon (Act 2, Scene 2)", theme: "Oberon and Titania's Argument", analysis: "Shows how Oberon intentionally plans to disrupt internal human thoughts and rationality using the magical properties of the love-in-idleness flower." },
+                    { quote: "I love thee not, therefore pursue me not", speaker: "Demetrius (Act 2, Scene 1)", theme: "Helena begs Demetrius to love her", analysis: "A blunt rejection illustrating Demetrius's cruel dismissiveness toward Helena while asserting his absolute social dominance." },
+                    { quote: "I am sick when I do look on thee", speaker: "Demetrius (Act 2, Scene 1)", theme: "Helena begs Demetrius to love her", analysis: "Exposes the extreme harshness and emotional cruelty Demetrius dishes out to distance himself from Helena's desperate attention." },
+                    { quote: "I am your spaniel, and, Demetrius, / The more you beat me, I will fawn on you.", speaker: "Helena (Act 2, Scene 1)", theme: "Helena begs Demetrius to love her", analysis: "Helena devalues herself completely, accepting total degradation and violence in her desperate pursuit of affection." },
+                    { quote: "Use me but as your spaniel—spurn me, strike me, / Neglect me, lose me", speaker: "Helena (Act 2, Scene 1)", theme: "Helena begs Demetrius to love her", analysis: "A string of violent verbs revealing how low Helena's self-worth has dropped due to her unrequited obsession within an unequal power dynamic." },
+                    { quote: "I'll follow thee and make a heaven of hell", speaker: "Helena (Act 2, Scene 1)", theme: "Helena begs Demetrius to love her", analysis: "An intense contradiction (oxymoron) emphasizing how she is willing to follow him into endless suffering just to stay close." }
+                ],
+                vocab: [
+                    { term: "patriarchy / patriarchal", definition: "A system of society or government in which men hold the power and women are largely excluded from it.", use: "Athenian law is deeply patriarchal, granting fathers control over their daughters' fates." },
+                    { term: "conflict", definition: "A serious disagreement or argument, typically a protracted one.", use: "Hermia's defiance of her father sparks the central conflict of the drama." },
+                    { term: "disobedience", definition: "Failure or refusal to obey rules or someone in authority.", use: "Egeus demands legal punishment to answer Hermia's absolute disobedience." },
+                    { term: "oppressive", definition: "Inflicting harsh and authoritarian treatment on a group or individual.", use: "The expectations placed on the young lovers by Athenian structures are incredibly oppressive." },
+                    { term: "chaos", definition: "Complete disorder and confusion.", use: "Puck's clumsy use of the magic love potion causes total emotional chaos in the forest." },
+                    { term: "to assert / assertion", definition: "State a fact or belief confidently and forcefully.", use: "Egeus approaches the Duke's throne to assert his legal right of total family dominance." },
+                    { term: "rational", definition: "Based on or in accordance with reason or logic.", use: "The city of Athens represents strict laws, order, and rational mindsets." },
+                    { term: "irrational", definition: "Not logical or reasonable.", use: "Helena's pursuit of a man who despises her highlights love's irrational character." },
+                    { term: "torment", definition: "Severe physical or mental suffering; or to cause that suffering.", use: "Oberon seeks to torment Titania until she yields her pride to him." },
+                    { term: "absurd", definition: "Wildly unreasonable, illogical, or inappropriate.", use: "The mix-ups in the woods quickly escalate into completely absurd situations." },
+                    { term: "convention", definition: "A way in which something is usually done, especially within a particular area or activity.", use: "Shakespeare uses dramatic conventions like monologues to express deep character motivations." },
+                    { term: "Elizabethan", definition: "Relating to the period of the reign of Queen Elizabeth I (1558–1603).", use: "The drama reflects Elizabethan views on class hierarchy and female submission." },
+                    { term: "monologue", definition: "A long speech by one actor in a play or movie.", use: "Monologues allow characters to reveal their hidden thoughts directly to the audience." },
+                    { term: "chronological", definition: "Starting with the earliest and following the order in which they occurred.", use: "The plot follows a strict chronological breakdown from day into chaotic night." }
+                ],
+                coach: {
+                    what: "Shakespeare presents Helena and Demetrius’ relationship as an unequal balance of power; Helena believes that she has no power, whilst Demetrius abuses her.",
+                    how: "When Helena is begging Demetrius to love her, she says, <strong>'the more you beat me, I will fawn on you'</strong>. This suggests that her love for Demetrius makes her willing to sacrifice (give up) her own well-being. The word 'beat' literally means to hit. This implies that Helena’s love is so overwhelming that she has lost respect for herself. Hermia is exaggerating her love by saying that she is so in love that she would not mind being hit by Demetrius.",
+                    why: "Shakespeare could be revealing how patriarchal standards made women irrational and desperate, because they had no way of getting what they wanted."
+                },
+                quiz: [
+                    { q: "Which character complains to Theseus that his daughter turned her obedience to 'stubborn harshness'?", o: ["Lysander", "Demetrius", "Oberon", "Egeus"], a: 3, e: "Egeus brings this complaint to the Duke in Act 1, Scene 1." },
+                    { q: "What animal does Helena compare herself to when pleading with Demetrius?", o: ["A dove", "A spaniel", "A serpent", "A fox"], a: 1, e: "She states 'I am your spaniel', accepting low, submissive status." },
+                    { q: "Complete the quote: 'As she is mine, I may _______ of her.'", o: ["dispose", "protect", "command", "banish"], a: 0, e: "Egeus uses the harsh legal phrase 'dispose of her' to show his absolute ownership rights." },
+                    { q: "Where does the 'irrational' and chaotic part of the play take place?", o: ["The Palace of Athens", "The Marketplace", "The wild, magical forest", "The Globe Theatre"], a: 2, e: "The forest contrasts with Athens as a place where standard rational rules dissolve." },
+                    { q: "Why were all female roles in the original productions played by young boys?", o: ["Women were banned from traveling", "Elizabethan performance rules stated all actors must be male", "Shakespeare disliked female actors", "Fairy magic requested it"], a: 1, e: "In Elizabethan times, women did not perform on public commercial stages; boys played all female characters." }
+                ]
+            },
+            {
+                text: "peaceful",
+                themeColor: "from-emerald-900 via-stone-900 to-amber-950",
+                accentBorder: "border-emerald-700",
+                hub: {
+                    title: "🪖 Private Peaceful",
+                    subtitle: "Novel Revision Subject — Knowledge Organiser",
+                    setting: "The story follows Tommo as he reflects on his life from childhood to the horrors of the First World War. Growing up in rural England, Tommo idolises his older brother Charlie, who protects him from their harsh landlord, the Colonel. When war breaks out, Charlie is forced to enlist after defying the Colonel, and Tommo, not wanting to be left behind, lies about his age to join him. Both brothers experience the brutality of the trenches, where their bond is tested. The novel highlights the horrors of war, the power of family, the prices of courage and cowardice, and the injustice of military discipline, culminating in a heartbreaking sacrifice.",
+                    conflict: "WW1: Also known as 'The Great War', took place 1914-1918; involved all of the world's major powers; the Allies (Russia, France, UK, USA) against the Alliance (Germany, Austro-Hungary, Ottoman Empire); over 9 million soldiers and 7 million civilians were killed; many more returned injured.\n\nTrench Warfare: Both sides dug deep defensive lines in the soil; attacks involved going across 'No Man's Land' where soldiers were exposed to machine gun fire, mines and shells; casualties were huge and No Man's Land was littered with bodies; life in the trenches was awful, rife with disease, rats and lice.\n\n'Desertion' and 'Cowardice' in WW1: Soldiers were expected to follow orders and die for their country; for many, the bloody war proved too much - shellshock and insanity were common and some abandoned their posts; the British military executed 306 of their own soldiers for desertion and cowardice; in 2006 the government announced all 306 will receive posthumous pardons."
+                },
+                personae: [
+                    { name: "Thomas 'Tommo' Peaceful", role: "Protagonist and Naive Narrator", notes: "Morpurgo establishes Tommo as a character who struggles with loss and the injustices of war throughout his life." },
+                    { name: "Charlie Peaceful", role: "Fiercely Loyal Older Brother & Protector", notes: "Morpurgo presents Charlie as a clear symbol of defiance and immense moral courage." },
+                    { name: "Big Joe Peaceful", role: "Innocent Brother", notes: "Morpurgo characterises Big Joe, who has learning difficulties due to childhood meningitis, as a figure of innocence who contrasts with the cruelty of the world around him." },
+                    { name: "Mrs Peaceful", role: "Devoted Mother", notes: "Morpurgo portrays Mrs Peaceful as a resilient figure whose unwavering strength and sacrifices highlight her deep love for her family." },
+                    { name: "Molly", role: "Childhood Friend & Later Charlie's Wife", notes: "Morpurgo presents Molly as a kind, loyal character who becomes an instrumental part of the Peaceful family." },
+                    { name: "The Colonel", role: "Cruel and Entitled Landowner", notes: "Morpurgo establishes the Colonel as a representation of class oppression, exploiting his power over the Peaceful family without remorse." },
+                    { name: "Sergeant 'Horrible' Hanley", role: "Ruthless and Unfeeling Leader", notes: "Morpurgo presents Sergeant Hanley as a symbol of military brutality, using fear and punishment to assert control over his soldiers." }
+                ],
+                quotes: [
+                    { quote: "Tommo reflects on his life from childhood to the horrors of the First World War.", speaker: "Narrative Overview", theme: "The Injustice of War", analysis: "The frame narrative relies on Tommo looking backward over time, highlighting how childhood innocence gets consumed by industrial military landscapes." },
+                    { quote: "Charlie is forced to enlist after defying the Colonel", speaker: "Plot Focus", theme: "Class Oppression", analysis: "Illustrates that lower-class families possessed no structural security; challenging a landlord resulted in being forced onto the war's front lines." },
+                    { quote: "Both brothers experience the brutality of the trenches, where their bond is tested.", speaker: "Trench Realities", theme: "The Horror of War", analysis: "Morpurgo sets personal loyalty against the massive, unyielding environment of industrial conflict to highlight human endurance." },
+                    { quote: "Culminating in a heartbreaking sacrifice.", speaker: "Climax Analysis", theme: "Tragedy of Charlie's Execution", analysis: "Charlie chooses family devotion and personal morality over blind obedience to cruel rules, leading directly to his death sentence." },
+                    { quote: "The British military executed 306 of their own soldiers for desertion and cowardice", speaker: "Historical Context", theme: "Systemic Military Cruelty", analysis: "Exposes the absolute, unfeeling framework of command systems that systematically targeted shellshocked or traumatized soldiers to preserve control." }
+                ],
+                vocab: [
+                    { term: "courage / courageous", definition: "The ability to do something that frightens one; bravery.", use: "Charlie shows immense courage by standing up to Sergeant Hanley's cruel commands." },
+                    { term: "cowardice", definition: "Lack of bravery in the face of danger.", use: "The military command unfairly blamed traumatized, shellshocked soldiers for cowardice." },
+                    { term: "futile / futility", definition: "Pointless or useless; producing no useful result.", use: "Charging directly across No Man's Land against machine guns was completely futile." },
+                    { term: "propaganda", definition: "Information, especially of a biased or misleading nature, used to promote a political cause.", use: "The Major uses powerful patriotic speeches and propaganda to persuade young men to enlist." },
+                    { term: "to enlist", definition: "Enroll or be enrolled in the armed services.", use: "Tommo chooses to enlist alongside his brother because he refuses to be left behind alone." },
+                    { term: "patriotic / patriotism", definition: "Having or showing devotion to and vigorous support for one's country.", use: "The community used heavy expectations of patriotism to shame young boys into joining the war." },
+                    { term: "tyrannical / tyranny", definition: "Exercising power in a cruel, arbitrary, or oppressive way.", use: "Both the Colonel and Sergeant Hanley operate using absolute, tyrannical methods of control." },
+                    { term: "tragic / tragedy", definition: "An event causing great suffering, destruction, and distress, such as a serious accident, crime, or natural catastrophe.", use: "The final execution of Charlie highlights the tragic cost of unyielding military laws." },
+                    { term: "brutal / brutality", definition: "Savage physical violence; great cruelty.", use: "The text exposes the extreme brutality of trench warfare, including gas attacks and shelling." },
+                    { term: "unjust / injustice", definition: "Not based on or behaving according to what is morally right and fair.", use: "The execution of soldiers who suffered from shellshock was an extreme injustice." },
+                    { term: "inhumane / inhumanity", definition: "Lacking humanity, kindness, or compassion.", use: "Morpurgo highlights the inhumane conditions of life in the muddy trenches, rife with disease." },
+                    { term: "protagonist", definition: "The leading character or one of the major characters in a play, film, or novel.", use: "Tommo acts as our main protagonist, giving us a personal look at structural hardships." },
+                    { term: "inference", definition: "A conclusion reached on the basis of evidence and reasoning.", use: "The reader makes an inference about the Colonel's hidden motives based on his cold behavior." },
+                    { term: "flashback", definition: "A scene in a film, novel, etc., set in a time earlier than the main story.", use: "The entire book functions as a collection of memory flashbacks as Tommo tracks his past hours." },
+                    { term: "personification", definition: "The attribution of a personal nature or human characteristics to something non-human.", use: "Morpurgo uses personification to make the terrifying sounds of artillery feel like living monsters." },
+                    { term: "independent clause", definition: "A clause that can stand alone as a simple sentence.", use: "Students use an independent clause to formulate clear analytical claims inside paragraphs." },
+                    { term: "subordinate clause", definition: "A clause, typically introduced by a conjunction, that forms part of and is dependent on a main clause.", use: "Using a subordinate clause allows you to cleanly embed textual evidence without breaking line flow." }
+                ],
+                coach: {
+                    what: "Morpurgo exposes the brutal and unforgiving nature of military discipline through Charlie's execution; he forces us to reflect on the inhumane treatment of young soldiers.",
+                    how: "The text showcases Charlie as a <strong>'symbol of defiance and moral courage'</strong> who refuses to abandon his traumatized brother. By showing how figures like Sergeant Hanley utilize fear and punishment to break individuals, Morpurgo demonstrates how industrial authority systems strip young soldiers of their base humanity.",
+                    why: "This encourages the reader to question the morality of those in power, to feel anger at systemic class injustices, and to recognize the true human cost of war."
+                },
+                quiz: [
+                    { q: "Who does the Colonel exploit power over without showing any remorse?", o: ["Molly's family", "The Peaceful family", "Sergeant Hanley", "The town mayor"], a: 1, e: "The Colonel represents aristocratic class oppression by exploiting the Peaceful family." },
+                    { q: "How many British soldiers were executed for desertion and cowardice during WWI?", o: ["150", "306", "520", "1,000"], a: 1, e: "The British military executed 306 soldiers, all of whom received posthumous pardons in 2006." },
+                    { q: "What childhood illness caused Big Joe's learning difficulties?", o: ["Scarlet Fever", "Meningitis", "Polio", "Influenza"], a: 1, e: "Big Joe suffered from childhood meningitis, leaving him an innocent figure in a harsh world." },
+                    { q: "What role does Tommo fulfill in the structure of the novel?", o: ["Antagonist", "Protagonist and naive narrator", "Subordinate bystander", "Military general"], a: 1, e: "Tommo is the main protagonist who shares his memories using a reflective framework." },
+                    { q: "Why is Charlie forced to enlist in the army?", o: ["He wants to collect medals", "He is forced to enlist after defying the Colonel", "He responds to a propaganda speech", "He wants to escape Devon"], a: 1, e: "Charlie defies the Colonel's authority, and enlisting is forced upon him to protect his family's home." }
+                ]
+            }
+        };
+
+        let currentActiveText = 'msnd';
+        let internalQuizState = { activeIndex: 0, currentScore: 0, checked: false };
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.nav-btn').forEach(b => b.className = "nav-btn px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors");
+                btn.className = "nav-btn px-4 py-2 rounded-lg bg-slate-900 text-white transition-colors";
+                
+                document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+                document.getElementById(`mod-${btn.getAttribute('data-tab')}`).classList.add('active');
+            });
+        });
+
+        function toggleText(target) {
+            currentActiveText = target;
+            
+            const btnMsnd = document.getElementById('switch-msnd');
+            const btnPeaceful = document.getElementById('switch-peaceful');
+            
+            if(target === 'msnd') {
+                btnMsnd.className = "px-4 py-2 rounded-lg font-bold text-xs transition-all duration-200 flex items-center gap-1.5 bg-blue-600 text-white shadow-md";
+                btnPeaceful.className = "px-4 py-2 rounded-lg font-bold text-xs transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-white";
+            } else {
+                btnPeaceful.className = "px-4 py-2 rounded-lg font-bold text-xs transition-all duration-200 flex items-center gap-1.5 bg-emerald-600 text-white shadow-md";
+                btnMsnd.className = "px-4 py-2 rounded-lg font-bold text-xs transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-white";
+            }
+
+            renderAppModules();
+            resetQuiz();
+        }
+
+        function renderAppModules() {
+            const data = contentData[currentActiveText];
+
+            const banner = document.getElementById('hub-banner');
+            banner.className = `rounded-2xl p-6 md:p-8 text-white shadow-lg bg-gradient-to-r ${data.themeColor}`;
+            banner.innerHTML = `
+                <span class="text-[10px] font-mono uppercase tracking-widest text-slate-300 bg-white/10 px-2 py-0.5 rounded-md">Y6 Active Subject</span>
+                <h2 class="text-3xl font-black mt-2">${data.hub.title}</h2>
+                <p class="text-sm text-slate-200 mt-1 max-w-2xl font-medium">${data.hub.subtitle}</p>
+            `;
+            document.getElementById('hub-setting').innerHTML = data.hub.setting.replace(/\n/g, '<br><br>');
+            document.getElementById('hub-conflict').innerHTML = data.hub.conflict.replace(/\n/g, '<br><br>');
+
+            const personaeGrid = document.getElementById('personae-grid');
+            personaeGrid.innerHTML = '';
+            data.personae.forEach(p => {
+                personaeGrid.innerHTML += `
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] font-mono font-bold text-slate-400 uppercase tracking-wider">Character File</span>
+                            <h4 class="font-black text-slate-900 text-base mt-0.5">${p.name}</h4>
+                            <span class="inline-block mt-1 bg-slate-100 text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded-md">${p.role}</span>
+                            <p class="text-slate-600 text-xs mt-3 leading-relaxed">${p.notes}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const quotesGrid = document.getElementById('quotes-grid');
+            quotesGrid.innerHTML = '';
+            data.quotes.forEach((q, idx) => {
+                const backColor = currentActiveText === 'msnd' ? 'bg-indigo-900' : 'bg-emerald-900';
+                const card = document.createElement('div');
+                card.className = "flip-card";
+                card.innerHTML = `
+                    <div class="flip-card-inner" onclick="this.parentElement.classList.toggle('flipped')">
+                        <div class="flip-card-front text-center flex flex-col justify-between border-t-4 ${currentActiveText === 'msnd' ? 'border-indigo-900' : 'border-emerald-900'}">
+                            <span class="text-[9px] font-mono uppercase font-bold text-slate-400">${q.theme}</span>
+                            <p class="font-serif italic font-bold text-slate-900 text-xs md:text-sm my-auto px-2">"${q.quote}"</p>
+                            <span class="text-[11px] text-slate-500 font-medium">— ${q.speaker}</span>
+                            <span class="text-[9px] font-mono font-bold text-slate-400 uppercase mt-2">✨ Click to Flip & Analyze</span>
+                        </div>
+                        <div class="flip-card-back ${backColor} p-5 text-left flex flex-col justify-between">
+                            <div>
+                                <span class="text-[9px] font-mono uppercase font-bold text-slate-300 tracking-wider">Revision Study Notes:</span>
+                                <p class="text-xs mt-2 leading-relaxed font-sans text-slate-100">${q.analysis}</p>
+                            </div>
+                            <span class="text-[9px] font-mono text-slate-400 mt-2">↩ Click to turn back</span>
+                        </div>
+                    </div>
+                `;
+                quotesGrid.appendChild(card);
+            });
+
+            const vocabGrid = document.getElementById('vocab-grid');
+            vocabGrid.innerHTML = '';
+            data.vocab.forEach(v => {
+                const backColor = currentActiveText === 'msnd' ? 'bg-blue-950' : 'bg-stone-900';
+                const card = document.createElement('div');
+                card.className = "flip-card";
+                card.innerHTML = `
+                    <div class="flip-card-inner" onclick="this.parentElement.classList.toggle('flipped')">
+                        <div class="flip-card-front border-t-4 ${currentActiveText === 'msnd' ? 'border-blue-600' : 'border-emerald-600'}">
+                            <span class="text-[9px] font-mono tracking-widest text-slate-400 uppercase">Vocabulary Check</span>
+                            <h4 class="font-black text-slate-900 text-base mt-1 font-mono tracking-tight">${v.term}</h4>
+                            <span class="text-[9px] text-slate-400 font-medium mt-4 uppercase">Inspect Meaning 🔍</span>
+                        </div>
+                        <div class="flip-card-back ${backColor} p-4 text-left flex flex-col justify-between">
+                            <div>
+                                <span class="text-[9px] font-mono text-slate-400 uppercase">Meaning:</span>
+                                <p class="text-xs font-medium text-slate-200 mt-0.5 mb-2">${v.definition}</p>
+                                <span class="text-[9px] font-mono text-slate-400 uppercase">Example Sentence:</span>
+                                <p class="text-xs font-serif italic text-slate-300 mt-0.5 leading-relaxed">"${v.use}"</p>
+                            </div>
+                            <span class="text-[9px] text-slate-500 font-mono">↩ Click to flip back</span>
+                        </div>
+                    </div>
+                `;
+                vocabGrid.appendChild(card);
+            });
+
+            document.getElementById('coach-container').innerHTML = `
+                <div class="space-y-2 leading-relaxed">
+                    <span class="bg-blue-100 text-blue-900 text-[10px] font-mono font-bold px-2 py-0.5 rounded uppercase block w-fit">WHAT: State the Author's Intention</span>
+                    <p class="text-slate-800 font-serif text-base">${data.coach.what}</p>
+                </div>
+                <hr class="border-slate-100" />
+                <div class="space-y-2 leading-relaxed">
+                    <span class="bg-emerald-100 text-emerald-900 text-[10px] font-mono font-bold px-2 py-0.5 rounded uppercase block w-fit">HOW: Embed Evidence & Break Down Language</span>
+                    <p class="text-slate-800 font-serif text-base">${data.coach.how}</p>
+                </div>
+                <hr class="border-slate-100" />
+                <div class="space-y-2 leading-relaxed">
+                    <span class="bg-rose-100 text-rose-900 text-[10px] font-mono font-bold px-2 py-0.5 rounded uppercase block w-fit">WHY: Link to Context, Audience & Historical Background</span>
+                    <p class="text-slate-800 font-serif text-base">${data.coach.why}</p>
+                </div>
+            `;
+        }
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            internalQuizState.activeIndex = 0;
+            internalQuizState.currentScore = 0;
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            internalQuizState.checked = false;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+            
+            const pool = contentData[currentActiveText].quiz;
+            const currentQ = pool[internalQuizState.activeIndex];
+
+            document.getElementById('quiz-progress').innerText = `Question ${internalQuizState.activeIndex + 1} of ${pool.length}`;
+            document.getElementById('quiz-score-live').innerText = `Score: ${internalQuizState.currentScore}`;
+            document.getElementById('quiz-question').innerText = currentQ.q;
+
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+
+            currentQ.o.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 border border-slate-200 rounded-xl bg-slate-50 text-xs text-slate-800 font-medium hover:bg-slate-100 transition-all focus:outline-none";
+                btn.innerText = opt;
+                btn.onclick = () => validateAnswer(idx, btn);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function validateAnswer(chosenIdx, clickedElement) {
+            if(internalQuizState.checked) return;
+            internalQuizState.checked = true;
+
+            const pool = contentData[currentActiveText].quiz;
+            const currentQ = pool[internalQuizState.activeIndex];
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const optionButtons = document.getElementById('quiz-options').querySelectorAll('button');
+
+            if(chosenIdx === currentQ.a) {
+                internalQuizState.currentScore++;
+                clickedElement.className = "w-full text-left p-3 border border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs font-bold focus:outline-none shadow-sm";
+                feedbackBox.innerHTML = `<strong>Correct!</strong> ${currentQ.e}`;
+                feedbackBox.className = "p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-xs text-emerald-950 font-medium";
+            } else {
+                clickedElement.className = "w-full text-left p-3 border border-rose-500 bg-rose-50 text-rose-900 rounded-xl text-xs font-bold focus:outline-none shadow-sm";
+                optionButtons[currentQ.a].className = "w-full text-left p-3 border border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs font-bold focus:outline-none";
+                feedbackBox.innerHTML = `<strong>Not quite.</strong> ${currentQ.e}`;
+                feedbackBox.className = "p-4 rounded-xl border bg-rose-50 border-rose-200 text-xs text-rose-950 font-medium";
+            }
+
+            document.getElementById('quiz-score-live').innerText = `Score: ${internalQuizState.currentScore}`;
+            feedbackBox.classList.remove('hidden');
+            
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerText = internalQuizState.activeIndex === pool.length - 1 ? "Complete Quiz" : "Next Question →";
+        }
+
+        function nextQuestion() {
+            const pool = contentData[currentActiveText].quiz;
+            if(internalQuizState.activeIndex < pool.length - 1) {
+                internalQuizState.activeIndex++;
+                loadQuizQuestion();
+            } else {
+                document.getElementById('quiz-active').classList.add('hidden');
+                const finalPanel = document.getElementById('quiz-result');
+                finalPanel.classList.remove('hidden');
+                document.getElementById('quiz-final-score').innerText = `${internalQuizState.currentScore} / ${pool.length}`;
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-intro').classList.remove('hidden');
+            internalQuizState.activeIndex = 0;
+            internalQuizState.currentScore = 0;
+        }
+
+        window.onload = function() {
+            renderAppModules();
+        };
+    </script>
+</body>
+</html>
